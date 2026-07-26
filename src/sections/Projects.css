@@ -1,0 +1,140 @@
+/* -------------------------------------------------------------------------
+   Projects — a large spin-wheel of project names pinned to the RIGHT that
+   swaps a GitHub-style repo card on the left. Black / white / Space Mono.
+   The wheel items are styled here directly (not via Tailwind) so positioning
+   and sizing never depend on class generation.
+   ------------------------------------------------------------------------- */
+
+.projects-section {
+  position: relative;
+  width: 100%;
+  background: #000;
+  color: #fff;
+  font-family: "Space Mono", monospace;
+  padding: 12rem 1.5rem 6rem;
+  overflow: hidden;
+}
+
+.projects-inner {
+  max-width: 84rem;
+  margin: 0 auto;
+}
+
+.projects-head {
+  margin-bottom: 2.5rem;
+}
+.proj-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 1.25rem;
+}
+.proj-title {
+  font-size: clamp(2.6rem, 9vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.proj-title .thin {
+  color: rgba(255, 255, 255, 0.35);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55);
+  -webkit-text-fill-color: transparent;
+}
+.proj-sub {
+  margin-top: 1.5rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  max-width: 34rem;
+  line-height: 1.6;
+}
+
+/* Two-column body: card (left) | big wheel (right) — both share one
+   viewport-height band so the card and the active wheel item align. */
+.projects-body {
+  display: grid;
+  grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+  height: min(68vh, 38rem);
+}
+
+.proj-card-col {
+  width: 100%;
+  max-width: 27rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.proj-wheel-col {
+  position: relative;
+  height: 100%;
+}
+
+/* Wheel root + items — styled directly so it never relies on Tailwind */
+.proj-wheel-col > [role="listbox"] {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  outline: none;
+  overflow: hidden;
+}
+.proj-wheel-col [role="option"] {
+  position: absolute;
+  top: 42%;
+  right: var(--ow-inset, 2.5rem);
+  transform-origin: right center;
+  font-family: "Space Mono", monospace;
+  font-size: var(--ow-font-size, 3.2rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  cursor: pointer;
+  font-weight: 400;
+  color: color-mix(
+    in srgb,
+    var(--ow-active-color, #ffffff) calc(var(--ow-p, 0) * 100%),
+    var(--ow-text-color, rgba(255, 255, 255, 0.28))
+  );
+  will-change: transform, opacity, filter;
+}
+.proj-wheel-col [role="option"][aria-selected="true"] {
+  font-weight: 700;
+}
+
+.proj-counter {
+  position: absolute;
+  bottom: 0;
+  right: 0.25rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.1em;
+  z-index: 2;
+}
+
+@media (max-width: 860px) {
+  .projects-body {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    height: auto;
+  }
+  .proj-card-col {
+    max-width: none;
+    height: auto;
+    order: 2;
+  }
+  .proj-wheel-col {
+    order: 1;
+    height: 40vh;
+    min-height: 16rem;
+  }
+  .proj-wheel-col [role="option"] {
+    font-size: clamp(1.3rem, 6.5vw, 2rem);
+    right: 1.25rem;
+  }
+}
